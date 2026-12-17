@@ -1,0 +1,137 @@
+date: 2026-12-12T21:36:17.211097+00:00
+os: Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39
+python: 3.14.10
+pdal: pdal 2.10.2 (git-version: 11cc07)
+gdal (python bindings): 3.13.3
+conda: not found in PATH
+Input check: 00_raw/swisssurface3d_2533_1152_original.laz is the raw tile (SHA-256 identical to the recorded value)
+$ /home/claude/mamba/envs/lidar/bin/python 07_scripts/run_pipeline.py A 00_raw/swisssurface3d_2533_1152_original.laz ([2533250,2533550],[1152400,1152700]) 01
+02_pipelines/pipeline_A.json exit 0 15.76s
+02_pipelines/pipeline_A_dtm_1m.json exit 0 0.78s
+02_pipelines/pipeline_A_dtm_50cm.json exit 0 1.04s
+$ /home/claude/mamba/envs/lidar/bin/python 07_scripts/run_pipeline.py A 00_raw/swisssurface3d_2533_1152_original.laz ([2533250,2533550],[1152400,1152700]) 02
+02_pipelines/pipeline_A.json exit 0 15.90s
+02_pipelines/pipeline_A_dtm_1m.json exit 0 0.78s
+02_pipelines/pipeline_A_dtm_50cm.json exit 0 1.04s
+$ /home/claude/mamba/envs/lidar/bin/python 07_scripts/run_pipeline.py B 00_raw/swisssurface3d_2533_1152_original.laz ([2533250,2533550],[1152400,1152700]) 01
+02_pipelines/pipeline_B.json exit 0 29.65s
+02_pipelines/pipeline_B_dtm_1m.json exit 0 0.77s
+02_pipelines/pipeline_B_dtm_50cm.json exit 0 1.06s
+$ /home/claude/mamba/envs/lidar/bin/python 07_scripts/run_pipeline.py B 00_raw/swisssurface3d_2533_1152_original.laz ([2533250,2533550],[1152400,1152700]) 02
+02_pipelines/pipeline_B.json exit 0 30.19s
+02_pipelines/pipeline_B_dtm_1m.json exit 0 0.79s
+02_pipelines/pipeline_B_dtm_50cm.json exit 0 1.04s
+
+Hash comparison with 05_logs/hashes_from_raw.txt
+  IDENTICAL  03_processed/pipeline_A_classified.laz
+  IDENTICAL  03_processed/pipeline_A_ground.laz
+  IDENTICAL  03_processed/pipeline_B_classified.laz
+  IDENTICAL  03_processed/pipeline_B_ground.laz
+  IDENTICAL  04_dtm/pipeline_A_dtm_1m.tif
+  IDENTICAL  04_dtm/pipeline_A_dtm_50cm.tif
+  IDENTICAL  04_dtm/pipeline_B_dtm_1m.tif
+  IDENTICAL  04_dtm/pipeline_B_dtm_50cm.tif
+Result: all outputs identical to the reference run
+$ /home/claude/mamba/envs/lidar/bin/python 07_scripts/collect_results.py
+{
+ "pipeline": "A",
+ "noise_removal": "no",
+ "raw_tile_points": 21041805,
+ "initial_points_after_crop": 1981789,
+ "points_after_noise_removal": 1981789,
+ "reduction_noise_removal_pct": 0.0,
+ "final_points_ground_only": 805771,
+ "reduction_final_pct": 59.341,
+ "classified_laz_bytes": 12882999,
+ "ground_laz_bytes": 5071163,
+ "dtm_1m_cells": 90601,
+ "dtm_1m_nodata_pct": 17.483,
+ "dtm_1m_z_min_mean_max": "385.76/394.34/400.59",
+ "dtm_1m_bytes": 363194,
+ "dtm_50cm_cells": 361201,
+ "dtm_50cm_nodata_pct": 24.682,
+ "dtm_50cm_z_min_mean_max": "385.75/394.23/400.8",
+ "dtm_50cm_bytes": 1446494
+}
+{
+ "pipeline": "B",
+ "noise_removal": "yes",
+ "raw_tile_points": 21041805,
+ "initial_points_after_crop": 1981789,
+ "points_after_noise_removal": 1934040,
+ "reduction_noise_removal_pct": 2.409,
+ "final_points_ground_only": 805221,
+ "reduction_final_pct": 59.369,
+ "classified_laz_bytes": 12554041,
+ "ground_laz_bytes": 5064826,
+ "dtm_1m_cells": 90601,
+ "dtm_1m_nodata_pct": 17.818,
+ "dtm_1m_z_min_mean_max": "385.74/394.33/400.59",
+ "dtm_1m_bytes": 363194,
+ "dtm_50cm_cells": 361201,
+ "dtm_50cm_nodata_pct": 24.993,
+ "dtm_50cm_z_min_mean_max": "385.75/394.23/400.8",
+ "dtm_50cm_bytes": 1446494
+}
+
+Linux-6.18.44-fc-v1607-x86_64-with-glibc A pipeline_A n=2 mean=15.83 s
+Linux-6.18.44-fc-v1607-x86_64-with-glibc A pipeline_A_dtm_1m n=2 mean=0.78 s
+Linux-6.18.44-fc-v1607-x86_64-with-glibc A pipeline_A_dtm_50cm n=2 mean=1.04 s
+Linux-6.18.44-fc-v1607-x86_64-with-glibc B pipeline_B n=2 mean=29.92 s
+Linux-6.18.44-fc-v1607-x86_64-with-glibc B pipeline_B_dtm_1m n=2 mean=0.78 s
+Linux-6.18.44-fc-v1607-x86_64-with-glibc B pipeline_B_dtm_50cm n=2 mean=1.05 s
+
+{
+ "1m": {
+  "grid": "301 x 301",
+  "pixel_size_m": 1.0,
+  "cells_total": 90601,
+  "valid_in_both": 74455,
+  "valid_only_in_A": 306,
+  "valid_only_in_B": 3,
+  "mean": -0.0025936641876280137,
+  "std": 0.07580969681080302,
+  "min": -4.966217041015625,
+  "max": 4.88641357421875,
+  "rmse": 0.07585405212949445,
+  "mean_abs": 0.006432556230220855,
+  "cells_exactly_equal": 65362,
+  "cells_abs_gt_0_1": 849,
+  "cells_abs_gt_0_5": 147,
+  "min_location_xy": [
+   2533280.75,
+   1152552.47
+  ],
+  "max_location_xy": [
+   2533476.75,
+   1152685.47
+  ]
+ },
+ "50cm": {
+  "grid": "601 x 601",
+  "pixel_size_m": 0.5,
+  "cells_total": 361201,
+  "valid_in_both": 270921,
+  "valid_only_in_A": 1130,
+  "valid_only_in_B": 4,
+  "mean": -0.0010443356720210297,
+  "std": 0.06558138335623344,
+  "min": -5.10528564453125,
+  "max": 3.386444091796875,
+  "rmse": 0.06558969797089409,
+  "mean_abs": 0.004848326479866652,
+  "cells_exactly_equal": 253499,
+  "cells_abs_gt_0_1": 2565,
+  "cells_abs_gt_0_5": 429,
+  "min_location_xy": [
+   2533283.0,
+   1152554.72
+  ],
+  "max_location_xy": [
+   2533477.0,
+   1152685.72
+  ]
+ }
+}
+$ /home/claude/mamba/envs/lidar/bin/python 07_scripts/make_figures.py
+figures written: ['fig5_diff_classes.png', 'fig5_dtm_A_B_1m.png', 'fig5_dtm_resolution_zoom.png', 'fig5_ground_classification.png', 'fig5_ground_only.png', 'fig5_nodata_idw_sweep.png', 'fig5_noise_before_after.png', 'fig5_points_by_stage.png', 'fig5_resolution_comparison.png', 'fig5_runtime_stage1.png']
