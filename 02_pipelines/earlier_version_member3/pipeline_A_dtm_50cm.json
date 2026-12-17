@@ -1,0 +1,20 @@
+{
+  "pipeline": [
+    {
+      "type": "readers.las",
+      "tag": "reader",
+      "filename": "03_processed/pipeline_A_ground.laz"
+    },
+    {
+      "type": "writers.gdal",
+      "tag": "dtm",
+      "filename": "04_dtm/pipeline_A_dtm_50cm.tif",
+      "resolution": 0.5,
+      "output_type": "idw",
+      "radius": 1.0,
+      "window_size": 3,
+      "data_type": "float32",
+      "nodata": -9999
+    }
+  ]
+}
