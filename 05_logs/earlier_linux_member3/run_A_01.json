@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-19T01:00:56.828124+03:30",
+  "os": "Linux-6.18.44-fc-v595-x86_64-with-glibc2.39",
+  "pdal": [
+    "pdal 2.10.2 (git-version: 21d285)",
+    "--------------------------------------------------------------------------------"
+  ],
+  "input": "00_raw/input_cropped_by_member2.laz",
+  "input_sha256": "cf639eeb2c0e390d3754e9593eaace99351a6c210eb02cf159fe7c044c4a9f44",
+  "bounds": "([2533250,2533550],[1152400,1152700])",
+  "runs": [
+    {
+      "pipeline": "02_pipelines/pipeline_A.json",
+      "pipeline_sha256": "dbf3a2d95d413242d6888a48735b0fafe4e7b8eda908983adc55c52dc22a2329",
+      "command": "pdal pipeline 02_pipelines/pipeline_A.json --readers.las.filename=00_raw/input_cropped_by_member2.laz --filters.crop.bounds=([2533250,2533550],[1152400,1152700]) --metadata 05_logs/run_A_01_pipeline_A_meta.json",
+      "exit_status": 0,
+      "runtime_s": 3.276
+    },
+    {
+      "pipeline": "02_pipelines/pipeline_A_dtm_1m.json",
+      "pipeline_sha256": "ff2021534ceb0224d670d7071e44838b864b6b0f2d977fd800392d18babd7cd9",
+      "command": "pdal pipeline 02_pipelines/pipeline_A_dtm_1m.json --metadata 05_logs/run_A_01_pipeline_A_dtm_1m_meta.json",
+      "exit_status": 0,
+      "runtime_s": 0.765
+    },
+    {
+      "pipeline": "02_pipelines/pipeline_A_dtm_50cm.json",
+      "pipeline_sha256": "0818c8560e4734ab62aca137d5002e01c9a87e7e7d74ad8bbb8d2dbd6a6af7b7",
+      "command": "pdal pipeline 02_pipelines/pipeline_A_dtm_50cm.json --metadata 05_logs/run_A_01_pipeline_A_dtm_50cm_meta.json",
+      "exit_status": 0,
+      "runtime_s": 0.947
+    }
+  ]
+}
