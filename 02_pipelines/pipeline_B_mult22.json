@@ -1,0 +1,61 @@
+{
+  "pipeline": [
+    {
+      "type": "readers.las",
+      "tag": "reader",
+      "filename": "00_raw/input_cropped_by_member2.laz"
+    },
+    {
+      "type": "filters.crop",
+      "tag": "crop",
+      "bounds": "([2533250,2533550],[1152400,1152700])"
+    },
+    {
+      "type": "filters.assign",
+      "tag": "reset_class",
+      "assignment": "Classification[:]=0"
+    },
+    {
+      "type": "filters.outlier",
+      "tag": "outlier",
+      "method": "statistical",
+      "mean_k": 12,
+      "multiplier": 2.2,
+      "class": 7
+    },
+    {
+      "type": "filters.expression",
+      "tag": "remove_noise",
+      "expression": "Classification != 7"
+    },
+    {
+      "type": "filters.smrf",
+      "tag": "smrf",
+      "cell": 1.0,
+      "slope": 0.1,
+      "window": 30.0,
+      "threshold": 0.3,
+      "scalar": 1.25
+    },
+    {
+      "type": "writers.las",
+      "tag": "w_classified",
+      "filename": "03_processed/pipeline_B_mult22_classified.laz",
+      "compression": "laszip",
+      "forward": "all",
+      "extra_dims": "all"
+    },
+    {
+      "type": "filters.expression",
+      "tag": "ground_only",
+      "expression": "Classification == 2"
+    },
+    {
+      "type": "writers.las",
+      "tag": "w_ground",
+      "filename": "03_processed/pipeline_B_mult22_ground.laz",
+      "compression": "laszip",
+      "forward": "all"
+    }
+  ]
+}

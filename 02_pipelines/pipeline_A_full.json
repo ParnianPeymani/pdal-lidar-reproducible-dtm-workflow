@@ -1,0 +1,78 @@
+{
+  "pipeline": [
+    {
+      "type": "readers.las",
+      "tag": "reader",
+      "filename": "00_raw/swisssurface3d_2533_1152_original.laz"
+    },
+    {
+      "type": "filters.crop",
+      "tag": "crop",
+      "bounds": "([2533250,2533550],[1152400,1152700])"
+    },
+    {
+      "type": "filters.assign",
+      "tag": "reset_class",
+      "assignment": "Classification[:]=0"
+    },
+    {
+      "type": "filters.smrf",
+      "tag": "smrf",
+      "cell": 1.0,
+      "slope": 0.1,
+      "window": 30.0,
+      "threshold": 0.3,
+      "scalar": 1.25
+    },
+    {
+      "type": "writers.las",
+      "tag": "w_classified",
+      "filename": "03_processed/pipeline_A_full_classified.laz",
+      "compression": "laszip",
+      "forward": "all",
+      "extra_dims": "all"
+    },
+    {
+      "type": "filters.expression",
+      "tag": "ground_only",
+      "expression": "Classification == 2"
+    },
+    {
+      "type": "writers.las",
+      "tag": "w_ground",
+      "filename": "03_processed/pipeline_A_full_ground.laz",
+      "compression": "laszip",
+      "forward": "all"
+    },
+    {
+      "type": "writers.gdal",
+      "tag": "dtm_1m",
+      "filename": "04_dtm/pipeline_A_full_dtm_1m.tif",
+      "resolution": 1.0,
+      "output_type": "idw",
+      "radius": 1.5,
+      "window_size": 3,
+      "data_type": "float32",
+      "nodata": -9999,
+      "origin_x": 2533249.25,
+      "origin_y": 1152399.97,
+      "width": 301,
+      "height": 301
+    },
+    {
+      "type": "writers.gdal",
+      "tag": "dtm_50cm",
+      "filename": "04_dtm/pipeline_A_full_dtm_50cm.tif",
+      "resolution": 0.5,
+      "output_type": "idw",
+      "radius": 1.0,
+      "window_size": 3,
+      "data_type": "float32",
+      "nodata": -9999,
+      "origin_x": 2533249.75,
+      "origin_y": 1152399.97,
+      "width": 601,
+      "height": 601
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "pipeline": [
+    {
+      "type": "readers.las",
+      "tag": "reader",
+      "filename": "00_raw/swisssurface3d_2533_1152_original.laz"
+    },
+    {
+      "type": "filters.crop",
+      "tag": "crop",
+      "bounds": "([2533250,2533550],[1152400,1152700])",
+      "inputs": [
+        "reader"
+      ]
+    },
+    {
+      "type": "filters.assign",
+      "tag": "reset_class",
+      "assignment": "Classification[:]=0",
+      "inputs": [
+        "crop"
+      ]
+    },
+    {
+      "type": "filters.smrf",
+      "tag": "smrf",
+      "cell": 1.0,
+      "slope": 0.1,
+      "window": 30.0,
+      "threshold": 0.3,
+      "scalar": 1.25,
+      "inputs": [
+        "reset_class"
+      ]
+    },
+    {
+      "type": "writers.las",
+      "tag": "classified_writer",
+      "filename": "03_processed/pipeline_A_classified.laz",
+      "compression": "laszip",
+      "forward": "all",
+      "extra_dims": "all",
+      "inputs": [
+        "smrf"
+      ]
+    }
+  ]
+}

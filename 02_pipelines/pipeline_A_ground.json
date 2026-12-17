@@ -1,0 +1,27 @@
+{
+  "pipeline": [
+    {
+      "type": "readers.las",
+      "tag": "ground_reader",
+      "filename": "03_processed/pipeline_A_classified.laz"
+    },
+    {
+      "type": "filters.expression",
+      "tag": "ground_only",
+      "expression": "Classification == 2",
+      "inputs": [
+        "ground_reader"
+      ]
+    },
+    {
+      "type": "writers.las",
+      "tag": "ground_writer",
+      "filename": "03_processed/pipeline_A_ground.laz",
+      "compression": "laszip",
+      "forward": "all",
+      "inputs": [
+        "ground_only"
+      ]
+    }
+  ]
+}
