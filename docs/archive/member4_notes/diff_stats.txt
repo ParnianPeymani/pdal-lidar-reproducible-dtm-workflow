@@ -1,0 +1,55 @@
+Difference Raster Statistics (DTM B - DTM A), corrected and complete
+Prepared by Member 5, 2026-12-03. Replaces docs/diff_stats.txt and docs/diff_state_50cm.txt of Member 4.
+
+A = Pipeline A (no noise removal), B = Pipeline B (with noise removal)
+Unit: metres. Negative value = B is lower than A.
+Statistics cover only cells that are valid in both DTMs.
+CRS: EPSG:2056 (CH1903+ / LV95). Coordinates are cell centres.
+Source of every number below: 07_scripts/collect_results.py (reads the DTM GeoTIFFs directly,
+exact cell counts, no rounding of percentages). Output: 05_logs/diff_stats_recomputed.json.
+The same numbers were obtained independently with a second Python library (rasterio).
+Member 4's own difference rasters were compared cell by cell with B - A recomputed from the
+DTMs: maximum deviation 0.0 m at both resolutions, so Member 4's rasters are correct.
+
+=== 1 m (diff_B_minus_A_1m.tif, 301 x 301 cells) ===
+Valid cells in both DTMs  : 74,455 (82.18 percent of 90,601)
+Valid only in A / only in B : 306 / 3 cells
+Mean                      : -0.00259
+Standard deviation        :  0.07581
+Minimum                   : -4.96622   at X = 2533280.75, Y = 1152552.47
+Maximum                   : +4.88641   at X = 2533476.75, Y = 1152685.47
+RMSE                      :  0.07585
+Mean absolute difference  :  0.00643
+Cells equal to 0          : 65,362 (87.79 percent)
+Cells with |B-A| > 0.1 m  : 849 (1.14 percent)
+Cells with |B-A| > 0.5 m  : 147 (0.20 percent)
+
+=== 0.5 m (diff_B_minus_A_50cm.tif, 601 x 601 cells) ===
+Valid cells in both DTMs  : 270,921 (75.01 percent of 361,201)
+Valid only in A / only in B : 1,130 / 4 cells
+Mean                      : -0.00104
+Standard deviation        :  0.06558
+Minimum                   : -5.10529   at X = 2533283.00, Y = 1152554.72
+Maximum                   : +3.38644   at X = 2533477.00, Y = 1152685.72
+RMSE                      :  0.06559
+Mean absolute difference  :  0.00485
+Cells equal to 0          : 253,499 (93.57 percent)
+Cells with |B-A| > 0.1 m  : 2,566 (0.95 percent)
+Cells with |B-A| > 0.5 m  : 429 (0.16 percent)
+
+Corrections to Member 4's files
+- diff_state_50cm.txt gave "Cells with |B-A| > 0.5 m : 270921". That number is the count of VALID cells,
+  not of large differences. The correct count is 429.
+- diff_stats.txt contained the placeholders XXX_COUNT, XXX_X, XXX_Y. Filled above:
+  429, and the location of the minimum (2533283.00, 1152554.72).
+- Locations of the maximum were "not located". Now located (see above).
+- Valid-cell counts were approximate (1 m: estimated from a squared-difference raster; 0.5 m: from a rounded
+  percentage). The exact counts are given above; the 1 m count 74,455 and all 1 m statistics agree with
+  Member 4's values.
+- Member 4 reported that the 0.5 m difference raster was first created on a 1 m grid by mistake.
+  The corrected raster is on the 601 x 601 grid and agrees with the DTMs.
+
+Notes
+- RMSE here is the difference between two pipelines, not accuracy against a reference DTM.
+- The 1 m maximum (+4.89 m) is larger than the 0.5 m maximum (+3.39 m) because the two grids sample
+  the surface at different places; the extreme cell is a single cell in both cases.

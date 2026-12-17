@@ -1,0 +1,19 @@
+Difference Raster Statistics (DTM B - DTM A, 1 m resolution)
+File: diff_B_minus_A_1m.tif
+Tool: QGIS Raster layer statistics (band 1)
+Unit: meters
+
+Mean               : -0.00259
+Standard deviation :  0.07581
+Minimum            : -4.96622
+Maximum            :  4.88641
+Range              :  9.85263
+Max absolute diff  :  4.96622
+Sum                : -193.11
+Sum of squares     :  427.90
+Valid cell count   :  74,455 (Sum / Mean of squared-difference raster)
+RMSE               :  0.0759 m (sqrt of mean squared difference)
+
+Notes:
+- Pipeline A = without noise removal, Pipeline B = with noise removal.
+- RMSE is approximate because the cell count is estimated.

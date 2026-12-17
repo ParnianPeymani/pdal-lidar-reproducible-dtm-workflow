@@ -1,0 +1,15 @@
+SHA256 hash of C:\project\member 4\dtm_04\pipeline_A_dtm_1m.tif:
+f801228053b6f9b3f4149fb3f97180e6aa460a95c1f862fbc6340a60204d3d12
+CertUtil: -hashfile command completed successfully.
+
+SHA256 hash of C:\project\member 4\dtm_04\pipeline_A_dtm_50cm.tif:
+3987e8e23d94900c7392c4ef496de4f37b18645f2f2ab8ce315590e9ac5ea1af
+CertUtil: -hashfile command completed successfully.
+
+SHA256 hash of C:\project\member 4\dtm_04\pipeline_B_dtm_1m.tif:
+71bf9dd465d53e1bf4ba6aa13ec92b5dd3113b4322885ecc3de6671fce9d7b5c
+CertUtil: -hashfile command completed successfully.
+
+SHA256 hash of C:\project\member 4\dtm_04\pipeline_B_dtm_50cm.tif:
+1a4afccc8f7c29bd5227822026ed09506fc306bc93a589c79bea3b22aa79cb3d
+CertUtil: -hashfile command completed successfully.

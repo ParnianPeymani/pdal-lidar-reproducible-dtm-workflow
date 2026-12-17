@@ -1,0 +1,30 @@
+## Member 4: DTM and spatial analysis (2026-11-30)
+
+- Inputs: member 3's ground-only LAZ files and the four *_dtm_*.json files, unchanged.
+  writers.gdal parameters are listed in docs/json_params.txt.
+- I re-ran the four DTM pipelines with PDAL 2.10.2 on Windows on 2026-11-28. Outputs
+  have the same file sizes as member 3's (363,194 B at 1 m; 1,446,494 B at 0.5 m).
+  Hashes were not compared with member 3's.
+- Resolutions 1 m and 0.5 m were chosen by member 3; I did not test others.
+  Average ground density (my calculation from member 3's table): 805,771 ground
+  points / 90,000 m2 = about 8.9 points/m2. There are no ground points under
+  buildings, so local density differs.
+- NoData holes were left unfilled. Reason: the holes are under buildings and roads
+  where no ground points exist; larger window_size/radius would invent terrain there.
+- Difference raster = B - A (negative = B lower). Large-difference threshold 0.5 m
+  is a round number I chose; it is not derived from sensor accuracy.
+- Hillshade: azimuth 315, vertical angle 45, z factor 1. Slope: degrees, z factor 1,
+  colour range 0-45 degrees, same style on A and B. Difference colour range -0.5..+0.5 m.
+- RMSE at 1 m comes from the mean of a squared-difference raster, because the QGIS 3.12
+  Python console crashed (PyErr_NoMemory). RMSE at 0.5 m comes from gdalinfo
+  StdDev and Mean.
+- Mistake: the first 0.5 m difference raster was created on a 1 m grid because Raster
+  Calculator takes the grid of the selected layer. Found with gdalinfo
+  (Pixel Size 1.0), deleted and re-created with 601 x 601 cells.
+- SMRF visual check on Hillshade A (1 m): building footprints are NoData and no flat
+  raised roof surfaces were seen. Visual only; Hillshade B and the point cloud were not checked.
+- QGIS 3.12 has no built-in elevation profile, so the Profile tool plugin was used.
+  One line was drawn between two clusters of large differences; its end points were not
+  recorded and the profile was read by eye.
+- Not done: slope, histogram and profile at 0.5 m; location of the positive maximum;
+  filling NoData; runtime measurements.
