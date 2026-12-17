@@ -1,0 +1,24 @@
+DATASET RECORD (Member 2)
+
+Provider: swisstopo (Federal Office of Topography), Switzerland
+Dataset / project title: swissSURFACE3D (classified airborne LiDAR point cloud)
+Exact dataset landing-page URL: https://www.swisstopo.admin.ch/en/height-model-swisssurface3d#swissSURFACE3D---Download
+Direct download URL: not recorded (file obtained with the download tool on the page above; tile 2533-1152, COPC, LV95)
+Area / city / region: EPFL campus area, Lausanne, Switzerland
+Download date: 2026-10-11
+Original downloaded filename: swisssurface3d_2025_2533-1152_2056_5728.copc.laz
+Local filename: 00_raw/swisssurface3d_2533_1152_original.laz (renamed copy; SHA-256 identical to the original download)
+File format: LAZ (COPC, LAS 1.4, point format 6)
+File size: 135,950,660 bytes
+License / usage terms: Open use. Must provide the source. (opendata.swiss record for swissSURFACE3D; terms: https://opendata.swiss/terms-of-use#terms_by)
+Citation: swisstopo (2025). swissSURFACE3D. Federal Office of Topography swisstopo (accessed 11 October 2026).
+CRS (horizontal): CH1903+ / LV95, EPSG:2056
+Vertical datum / CRS: LN02 (EPSG:5728) per file name and swisstopo documentation; not stored in the file header
+Horizontal units: metre
+Vertical units: metre. Not stored in the file header; verified on 2026-12-10 (Member 5) from the EPSG registry (EPSG:5728 LN02 height, axis unit metre) and from the data (elevations 385.68 m to 429.84 m in the crop, consistent with Lausanne)
+Point count: 21,041,805
+Bounds: xmin 2533000, ymin 1152000, zmin 371.17, xmax 2533999.99, ymax 1152999.99, zmax 468.02
+SHA-256 checksum: 1d7929482b550f909734e58b277462d505c17e7471ad7ed13c578af0cebe9053
+Storage location: local 00_raw (not in Git); shared cloud link: pending (the group cloud link is still to be added; the file was sent to Member 5)
+Verification: on 2026-12-13 Member 5 re-checked the received copy: size 135,950,660 bytes, SHA-256 1d7929482b550f909734e58b277462d505c17e7471ad7ed13c578af0cebe9053, 21,041,805 points, bounds as above
+Notes: The suggested OpenTopography NOAA dataset (Santa Clara County 2020) is restricted to US academic users, so swisstopo data was used. Input is already classified by the provider.

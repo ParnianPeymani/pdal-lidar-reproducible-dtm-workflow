@@ -1,0 +1,29 @@
+# Large data products — share via agreed storage unless Git LFS is configured
+00_raw/*
+03_processed/*
+04_dtm/*
+05_logs/*.log
+05_logs/*.txt
+
+# Keep folder placeholders
+!00_raw/.gitkeep
+!03_processed/.gitkeep
+!04_dtm/.gitkeep
+!05_logs/.gitkeep
+
+# Python / editor / OS
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.token
+*credentials*
+
+09_backup_*/
+00_raw/*.laz
