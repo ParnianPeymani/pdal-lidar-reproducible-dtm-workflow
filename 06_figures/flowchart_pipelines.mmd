@@ -1,0 +1,12 @@
+flowchart TD
+  RAW["Raw LiDAR (LAS/LAZ)<br/>readers.las - read only"] --> CROP["filters.crop<br/>bounds ([2533250,2533550],[1152400,1152700])"]
+  CROP --> RESET["filters.assign<br/>Classification = 0 (reset provider classes)"]
+  RESET -->|Pipeline A| SMRF
+  RESET -->|Pipeline B| OUT["filters.outlier<br/>statistical, mean_k=12, multiplier=3.0 (marks class 7)"]
+  OUT --> RM["filters.expression<br/>Classification != 7 (removes noise)"]
+  RM --> SMRF["filters.smrf<br/>cell 1.0, slope 0.1, window 30, threshold 0.3, scalar 1.25"]
+  SMRF --> WC["writers.las<br/>pipeline_X_classified.laz"]
+  WC --> GE["filters.expression<br/>Classification == 2 (ground)"]
+  GE --> WG["writers.las<br/>pipeline_X_ground.laz"]
+  WG --> D1["writers.gdal IDW 0.5 m<br/>pipeline_X_dtm_50cm.tif"]
+  WG --> D2["writers.gdal IDW 1 m<br/>pipeline_X_dtm_1m.tif"]
