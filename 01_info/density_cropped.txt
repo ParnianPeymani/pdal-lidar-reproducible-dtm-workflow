@@ -1,0 +1,4 @@
+Points: 1981789
+Area (bbox): 90000 m2
+Density: 22.02 pts/m2
+Spacing: 0.213 m

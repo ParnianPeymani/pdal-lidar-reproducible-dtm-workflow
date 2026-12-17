@@ -1,0 +1,3 @@
+SHA256 hash of 00_raw\swisssurface3d_2533_1152_original.laz:
+1d7929482b550f909734e58b277462d505c17e7471ad7ed13c578af0cebe9053
+CertUtil: -hashfile command completed successfully.

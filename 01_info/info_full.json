@@ -1,0 +1,995 @@
+{
+  "boundary":
+  {
+    "area": 1138328.951,
+    "avg_pt_per_sq_unit": 0.162295338,
+    "avg_pt_spacing": 0.2325907263,
+    "boundary": "POLYGON ((2533090.8 1151922.8,2534030.0 1151954.7,2534030.0 1153039.1,2532998.8 1153039.1,2532980.3 1151986.6,2533090.8 1151922.8))",
+    "boundary_json": { "type": "Polygon", "coordinates": [ [ [ 2533090.840311099775136, 1151922.764069240074605 ], [ 2534030.016053140163422, 1151954.660149689996615 ], [ 2534030.016053140163422, 1153039.126884930068627 ], [ 2532998.764257949776947, 1153039.126884930068627 ], [ 2532980.349047330208123, 1151986.556230139918625 ], [ 2533090.840311099775136, 1151922.764069240074605 ] ] ] },
+    "density": 18.48481933,
+    "edge_length": 0,
+    "estimated_edge": 63.7921609,
+    "hex_offsets": "MULTIPOINT (0 0, -18.4152 31.8961, 0 63.7922, 36.8304 63.7922, 55.2456 31.8961, 36.8304 0)",
+    "sample_size": 5000,
+    "threshold": 15
+  },
+  "file_size": 135950660,
+  "filename": "00_raw\\swisssurface3d_2533_1152_original.laz",
+  "metadata":
+  {
+    "comp_spatialreference": "PROJCS[\"CH1903+ / LV95\",GEOGCS[\"CH1903+\",DATUM[\"CH1903+\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],AUTHORITY[\"EPSG\",\"6150\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4150\"]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"latitude_of_center\",46.9524055555556],PARAMETER[\"longitude_of_center\",7.43958333333333],PARAMETER[\"azimuth\",90],PARAMETER[\"rectified_grid_angle\",90],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",2600000],PARAMETER[\"false_northing\",1200000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"2056\"]]",
+    "compressed": true,
+    "copc": true,
+    "count": 21041805,
+    "creation_doy": 54,
+    "creation_year": 2026,
+    "dataformat_id": 6,
+    "dataoffset": 1447,
+    "filesource_id": 0,
+    "global_encoding": 17,
+    "global_encoding_base64": "EQA=",
+    "header_size": 375,
+    "major_version": 1,
+    "maxx": 2533999.99,
+    "maxy": 1152999.99,
+    "maxz": 468.02,
+    "minor_version": 4,
+    "minx": 2533000,
+    "miny": 1152000,
+    "minz": 371.17,
+    "offset_x": 2533000,
+    "offset_y": 1152000,
+    "offset_z": 0,
+    "point_length": 30,
+    "project_id": "00000000-0000-0000-0000-000000000000",
+    "scale_x": 0.01,
+    "scale_y": 0.01,
+    "scale_z": 0.01,
+    "software_id": "las2las64 (version 231204)",
+    "spatialreference": "PROJCS[\"CH1903+ / LV95\",GEOGCS[\"CH1903+\",DATUM[\"CH1903+\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],AUTHORITY[\"EPSG\",\"6150\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4150\"]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"latitude_of_center\",46.9524055555556],PARAMETER[\"longitude_of_center\",7.43958333333333],PARAMETER[\"azimuth\",90],PARAMETER[\"rectified_grid_angle\",90],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",2600000],PARAMETER[\"false_northing\",1200000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"2056\"]]",
+    "srs":
+    {
+      "compoundwkt": "PROJCS[\"CH1903+ / LV95\",GEOGCS[\"CH1903+\",DATUM[\"CH1903+\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],AUTHORITY[\"EPSG\",\"6150\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4150\"]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"latitude_of_center\",46.9524055555556],PARAMETER[\"longitude_of_center\",7.43958333333333],PARAMETER[\"azimuth\",90],PARAMETER[\"rectified_grid_angle\",90],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",2600000],PARAMETER[\"false_northing\",1200000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"2056\"]]",
+      "horizontal": "PROJCS[\"CH1903+ / LV95\",GEOGCS[\"CH1903+\",DATUM[\"CH1903+\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],AUTHORITY[\"EPSG\",\"6150\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4150\"]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"latitude_of_center\",46.9524055555556],PARAMETER[\"longitude_of_center\",7.43958333333333],PARAMETER[\"azimuth\",90],PARAMETER[\"rectified_grid_angle\",90],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",2600000],PARAMETER[\"false_northing\",1200000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"2056\"]]",
+      "isgeocentric": false,
+      "isgeographic": false,
+      "json": {
+  "type": "ProjectedCRS",
+  "name": "CH1903+ / LV95",
+  "base_crs": {
+    "type": "GeographicCRS",
+    "name": "CH1903+",
+    "datum": {
+      "type": "GeodeticReferenceFrame",
+      "name": "CH1903+",
+      "ellipsoid": {
+        "name": "Bessel 1841",
+        "semi_major_axis": 6377397.155,
+        "inverse_flattening": 299.1528128
+      }
+    },
+    "coordinate_system": {
+      "subtype": "ellipsoidal",
+      "axis": [
+        {
+          "name": "Geodetic latitude",
+          "abbreviation": "Lat",
+          "direction": "north",
+          "unit": "degree"
+        },
+        {
+          "name": "Geodetic longitude",
+          "abbreviation": "Lon",
+          "direction": "east",
+          "unit": "degree"
+        }
+      ]
+    },
+    "id": {
+      "authority": "EPSG",
+      "code": 4150
+    }
+  },
+  "conversion": {
+    "name": "unknown",
+    "method": {
+      "name": "Hotine Oblique Mercator (variant B)",
+      "id": {
+        "authority": "EPSG",
+        "code": 9815
+      }
+    },
+    "parameters": [
+      {
+        "name": "Latitude of projection centre",
+        "value": 46.9524055555556,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8811
+        }
+      },
+      {
+        "name": "Longitude of projection centre",
+        "value": 7.43958333333333,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8812
+        }
+      },
+      {
+        "name": "Azimuth at projection centre",
+        "value": 90,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8813
+        }
+      },
+      {
+        "name": "Angle from Rectified to Skew Grid",
+        "value": 90,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8814
+        }
+      },
+      {
+        "name": "Scale factor at projection centre",
+        "value": 1,
+        "unit": "unity",
+        "id": {
+          "authority": "EPSG",
+          "code": 8815
+        }
+      },
+      {
+        "name": "Easting at projection centre",
+        "value": 2600000,
+        "unit": "metre",
+        "id": {
+          "authority": "EPSG",
+          "code": 8816
+        }
+      },
+      {
+        "name": "Northing at projection centre",
+        "value": 1200000,
+        "unit": "metre",
+        "id": {
+          "authority": "EPSG",
+          "code": 8817
+        }
+      }
+    ]
+  },
+  "coordinate_system": {
+    "subtype": "Cartesian",
+    "axis": [
+      {
+        "name": "Easting",
+        "abbreviation": "E",
+        "direction": "east",
+        "unit": "metre"
+      },
+      {
+        "name": "Northing",
+        "abbreviation": "N",
+        "direction": "north",
+        "unit": "metre"
+      }
+    ]
+  },
+  "id": {
+    "authority": "EPSG",
+    "code": 2056
+  }
+},
+      "prettycompoundwkt": "PROJCS[\"CH1903+ / LV95\",\n    GEOGCS[\"CH1903+\",\n        DATUM[\"CH1903+\",\n            SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,\n                AUTHORITY[\"EPSG\",\"7004\"]],\n            AUTHORITY[\"EPSG\",\"6150\"]],\n        PRIMEM[\"Greenwich\",0,\n            AUTHORITY[\"EPSG\",\"8901\"]],\n        UNIT[\"degree\",0.0174532925199433,\n            AUTHORITY[\"EPSG\",\"9122\"]],\n        AUTHORITY[\"EPSG\",\"4150\"]],\n    PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],\n    PARAMETER[\"latitude_of_center\",46.9524055555556],\n    PARAMETER[\"longitude_of_center\",7.43958333333333],\n    PARAMETER[\"azimuth\",90],\n    PARAMETER[\"rectified_grid_angle\",90],\n    PARAMETER[\"scale_factor\",1],\n    PARAMETER[\"false_easting\",2600000],\n    PARAMETER[\"false_northing\",1200000],\n    UNIT[\"metre\",1,\n        AUTHORITY[\"EPSG\",\"9001\"]],\n    AXIS[\"Easting\",EAST],\n    AXIS[\"Northing\",NORTH],\n    AUTHORITY[\"EPSG\",\"2056\"]]",
+      "prettywkt": "PROJCS[\"CH1903+ / LV95\",\n    GEOGCS[\"CH1903+\",\n        DATUM[\"CH1903+\",\n            SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,\n                AUTHORITY[\"EPSG\",\"7004\"]],\n            AUTHORITY[\"EPSG\",\"6150\"]],\n        PRIMEM[\"Greenwich\",0,\n            AUTHORITY[\"EPSG\",\"8901\"]],\n        UNIT[\"degree\",0.0174532925199433,\n            AUTHORITY[\"EPSG\",\"9122\"]],\n        AUTHORITY[\"EPSG\",\"4150\"]],\n    PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],\n    PARAMETER[\"latitude_of_center\",46.9524055555556],\n    PARAMETER[\"longitude_of_center\",7.43958333333333],\n    PARAMETER[\"azimuth\",90],\n    PARAMETER[\"rectified_grid_angle\",90],\n    PARAMETER[\"scale_factor\",1],\n    PARAMETER[\"false_easting\",2600000],\n    PARAMETER[\"false_northing\",1200000],\n    UNIT[\"metre\",1,\n        AUTHORITY[\"EPSG\",\"9001\"]],\n    AXIS[\"Easting\",EAST],\n    AXIS[\"Northing\",NORTH],\n    AUTHORITY[\"EPSG\",\"2056\"]]",
+      "proj4": "+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1 +x_0=2600000 +y_0=1200000 +ellps=bessel +towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs",
+      "units":
+      {
+        "horizontal": "metre",
+        "vertical": ""
+      },
+      "vertical": "",
+      "wkt": "PROJCS[\"CH1903+ / LV95\",GEOGCS[\"CH1903+\",DATUM[\"CH1903+\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],AUTHORITY[\"EPSG\",\"6150\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4150\"]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"latitude_of_center\",46.9524055555556],PARAMETER[\"longitude_of_center\",7.43958333333333],PARAMETER[\"azimuth\",90],PARAMETER[\"rectified_grid_angle\",90],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",2600000],PARAMETER[\"false_northing\",1200000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"2056\"]]"
+    },
+    "system_id": "LAStools (c) by rapidlasso GmbH",
+    "vlr_0":
+    {
+      "data": "AwAAAAMEAwAAAAAA//////////////////////////8BAAoAHgADAA==",
+      "description": "lazperf variant",
+      "record_id": 22204,
+      "user_id": "laszip encoded"
+    },
+    "vlr_1":
+    {
+      "data": "UFJPSkNTWyJDSDE5MDMrIC8gTFY5NSIsR0VPR0NTWyJDSDE5MDMrIixEQVRVTVsiQ0gxOTAzKyIsU1BIRVJPSURbIkJlc3NlbCAxODQxIiw2Mzc3Mzk3LjE1NSwyOTkuMTUyODEyOCxBVVRIT1JJVFlbIkVQU0ciLCI3MDA0Il1dLEFVVEhPUklUWVsiRVBTRyIsIjYxNTAiXV0sUFJJTUVNWyJHcmVlbndpY2giLDAsQVVUSE9SSVRZWyJFUFNHIiwiODkwMSJdXSxVTklUWyJkZWdyZWUiLDAuMDE3NDUzMjkyNTE5OTQzMyxBVVRIT1JJVFlbIkVQU0ciLCI5MTIyIl1dLEFVVEhPUklUWVsiRVBTRyIsIjQxNTAiXV0sUFJPSkVDVElPTlsiSG90aW5lX09ibGlxdWVfTWVyY2F0b3JfQXppbXV0aF9DZW50ZXIiXSxQQVJBTUVURVJbImxhdGl0dWRlX29mX2NlbnRlciIsNDYuOTUyNDA1NTU1NTU1Nl0sUEFSQU1FVEVSWyJsb25naXR1ZGVfb2ZfY2VudGVyIiw3LjQzOTU4MzMzMzMzMzMzXSxQQVJBTUVURVJbImF6aW11dGgiLDkwXSxQQVJBTUVURVJbInJlY3RpZmllZF9ncmlkX2FuZ2xlIiw5MF0sUEFSQU1FVEVSWyJzY2FsZV9mYWN0b3IiLDFdLFBBUkFNRVRFUlsiZmFsc2VfZWFzdGluZyIsMjYwMDAwMF0sUEFSQU1FVEVSWyJmYWxzZV9ub3J0aGluZyIsMTIwMDAwMF0sVU5JVFsibWV0cmUiLDEsQVVUSE9SSVRZWyJFUFNHIiwiOTAwMSJdXSxBWElTWyJFYXN0aW5nIixFQVNUXSxBWElTWyJOb3J0aGluZyIsTk9SVEhdLEFVVEhPUklUWVsiRVBTRyIsIjIwNTYiXV0=",
+      "description": "",
+      "record_id": 2112,
+      "user_id": "LASF_Projection"
+    }
+  },
+  "now": "2026-11-15T21:49:45+0330",
+  "pdal_version": "2.10.2 (git-version: Release)",
+  "reader": "readers.las",
+  "schema":
+  {
+    "dimensions":
+    [
+      {
+        "name": "X",
+        "size": 8,
+        "type": "floating"
+      },
+      {
+        "name": "Y",
+        "size": 8,
+        "type": "floating"
+      },
+      {
+        "name": "Z",
+        "size": 8,
+        "type": "floating"
+      },
+      {
+        "name": "Intensity",
+        "size": 2,
+        "type": "unsigned"
+      },
+      {
+        "name": "ReturnNumber",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "NumberOfReturns",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "ScanDirectionFlag",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "EdgeOfFlightLine",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "Classification",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "Synthetic",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "KeyPoint",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "Withheld",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "Overlap",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "ScanAngleRank",
+        "size": 4,
+        "type": "floating"
+      },
+      {
+        "name": "UserData",
+        "size": 1,
+        "type": "unsigned"
+      },
+      {
+        "name": "PointSourceId",
+        "size": 2,
+        "type": "unsigned"
+      },
+      {
+        "name": "GpsTime",
+        "size": 8,
+        "type": "floating"
+      },
+      {
+        "name": "ScanChannel",
+        "size": 1,
+        "type": "unsigned"
+      }
+    ]
+  },
+  "stac":
+  {
+    "assets":
+    {
+      "data":
+      {
+        "href": "D:\\Terme7\\lidar_project_starter\\00_raw\\swisssurface3d_2533_1152_original.laz",
+        "title": "Pointcloud data"
+      }
+    },
+    "bbox":
+    [
+      6.565432539,
+      46.51593932,
+      371.17,
+      6.578607428,
+      46.52503383,
+      468.02
+    ],
+    "geometry": { "type": "Polygon", "coordinates": [ [ [ 6.565577818272663, 46.51593931822525, 371.17 ], [ 6.565432538880802, 46.524934269011332, 371.17 ], [ 6.578464313780854, 46.525033834304942, 468.02 ], [ 6.578607427768366, 46.516038867102743, 468.02 ], [ 6.565577818272663, 46.51593931822525, 371.17 ] ] ] },
+    "id": "swisssurface3d_2533_1152_original",
+    "links":
+    [
+      {
+        "href": "D:\\Terme7\\lidar_project_starter\\00_raw\\swisssurface3d_2533_1152_original.laz",
+        "rel": "derived_from"
+      }
+    ],
+    "properties":
+    {
+      "datetime": "2026-02-22T00:00:00Z",
+      "pc:count": 21041805,
+      "pc:encoding": ".laz",
+      "pc:schemas":
+      [
+        {
+          "name": "X",
+          "size": 8,
+          "type": "floating"
+        },
+        {
+          "name": "Y",
+          "size": 8,
+          "type": "floating"
+        },
+        {
+          "name": "Z",
+          "size": 8,
+          "type": "floating"
+        },
+        {
+          "name": "Intensity",
+          "size": 2,
+          "type": "unsigned"
+        },
+        {
+          "name": "ReturnNumber",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "NumberOfReturns",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "ScanDirectionFlag",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "EdgeOfFlightLine",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "Classification",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "Synthetic",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "KeyPoint",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "Withheld",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "Overlap",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "ScanAngleRank",
+          "size": 4,
+          "type": "floating"
+        },
+        {
+          "name": "UserData",
+          "size": 1,
+          "type": "unsigned"
+        },
+        {
+          "name": "PointSourceId",
+          "size": 2,
+          "type": "unsigned"
+        },
+        {
+          "name": "GpsTime",
+          "size": 8,
+          "type": "floating"
+        },
+        {
+          "name": "ScanChannel",
+          "size": 1,
+          "type": "unsigned"
+        }
+      ],
+      "pc:statistics":
+      [
+        {
+          "average": 2533515.287,
+          "count": 21041805,
+          "maximum": 2533999.99,
+          "minimum": 2533000,
+          "name": "X",
+          "position": 0,
+          "stddev": 294.6771508,
+          "variance": 86834.6232
+        },
+        {
+          "average": 1152523.022,
+          "count": 21041805,
+          "maximum": 1152999.99,
+          "minimum": 1152000,
+          "name": "Y",
+          "position": 1,
+          "stddev": 287.468862,
+          "variance": 82638.34661
+        },
+        {
+          "average": 396.2476879,
+          "count": 21041805,
+          "maximum": 468.02,
+          "minimum": 371.17,
+          "name": "Z",
+          "position": 2,
+          "stddev": 9.584922913,
+          "variance": 91.87074725
+        },
+        {
+          "average": 42571.15655,
+          "count": 21041805,
+          "maximum": 65535,
+          "minimum": 0,
+          "name": "Intensity",
+          "position": 3,
+          "stddev": 9551.230468,
+          "variance": 91226003.45
+        },
+        {
+          "average": 1.217343284,
+          "count": 21041805,
+          "maximum": 7,
+          "minimum": 1,
+          "name": "ReturnNumber",
+          "position": 4,
+          "stddev": 0.5205252565,
+          "variance": 0.2709465427
+        },
+        {
+          "average": 1.469636231,
+          "count": 21041805,
+          "maximum": 7,
+          "minimum": 1,
+          "name": "NumberOfReturns",
+          "position": 5,
+          "stddev": 0.7676244954,
+          "variance": 0.5892473659
+        },
+        {
+          "average": 0.4670347435,
+          "count": 21041805,
+          "maximum": 1,
+          "minimum": 0,
+          "name": "ScanDirectionFlag",
+          "position": 6,
+          "stddev": 0.4989121202,
+          "variance": 0.2489133037
+        },
+        {
+          "average": 0.0004808998087,
+          "count": 21041805,
+          "maximum": 1,
+          "minimum": 0,
+          "name": "EdgeOfFlightLine",
+          "position": 7,
+          "stddev": 0.02192415487,
+          "variance": 0.000480668567
+        },
+        {
+          "average": 3.559551902,
+          "count": 21041805,
+          "maximum": 27,
+          "minimum": 1,
+          "name": "Classification",
+          "position": 8,
+          "stddev": 4.132809243,
+          "variance": 17.08011224
+        },
+        {
+          "average": 0.3186553629,
+          "count": 21041805,
+          "maximum": 28.99799919,
+          "minimum": -30,
+          "name": "ScanAngleRank",
+          "position": 9,
+          "stddev": 16.58768353,
+          "variance": 275.1512448
+        },
+        {
+          "average": 0,
+          "count": 21041805,
+          "maximum": 0,
+          "minimum": 0,
+          "name": "UserData",
+          "position": 10,
+          "stddev": 0,
+          "variance": 0
+        },
+        {
+          "average": 110.9341628,
+          "count": 21041805,
+          "maximum": 114,
+          "minimum": 0,
+          "name": "PointSourceId",
+          "position": 11,
+          "stddev": 12.23047851,
+          "variance": 149.5846045
+        },
+        {
+          "average": 427805476.2,
+          "count": 21041805,
+          "maximum": 427901000,
+          "minimum": 426560000,
+          "name": "GpsTime",
+          "position": 12,
+          "stddev": 54385.26745,
+          "variance": 2957757316
+        },
+        {
+          "average": 0,
+          "count": 21041805,
+          "maximum": 0,
+          "minimum": 0,
+          "name": "ScanChannel",
+          "position": 13,
+          "stddev": 0,
+          "variance": 0
+        },
+        {
+          "average": 0.01194968778,
+          "count": 21041805,
+          "maximum": 1,
+          "minimum": 0,
+          "name": "Synthetic",
+          "position": 14,
+          "stddev": 0.1086595293,
+          "variance": 0.0118068933
+        },
+        {
+          "average": 0,
+          "count": 21041805,
+          "maximum": 0,
+          "minimum": 0,
+          "name": "KeyPoint",
+          "position": 15,
+          "stddev": 0,
+          "variance": 0
+        },
+        {
+          "average": 0,
+          "count": 21041805,
+          "maximum": 0,
+          "minimum": 0,
+          "name": "Withheld",
+          "position": 16,
+          "stddev": 0,
+          "variance": 0
+        },
+        {
+          "average": 0,
+          "count": 21041805,
+          "maximum": 0,
+          "minimum": 0,
+          "name": "Overlap",
+          "position": 17,
+          "stddev": 0,
+          "variance": 0
+        }
+      ],
+      "pc:type": "lidar",
+      "proj:bbox":
+      [
+        2533000,
+        1152000,
+        371.17,
+        2533999.99,
+        1152999.99,
+        468.02
+      ],
+      "proj:geometry": { "type": "Polygon", "coordinates": [ [ [ 2533000.0, 1152000.0, 371.17 ], [ 2533000.0, 1152999.99, 371.17 ], [ 2533999.990000000223517, 1152999.99, 468.02 ], [ 2533999.990000000223517, 1152000.0, 468.02 ], [ 2533000.0, 1152000.0, 371.17 ] ] ] },
+      "proj:projjson": {
+  "type": "ProjectedCRS",
+  "name": "CH1903+ / LV95",
+  "base_crs": {
+    "type": "GeographicCRS",
+    "name": "CH1903+",
+    "datum": {
+      "type": "GeodeticReferenceFrame",
+      "name": "CH1903+",
+      "ellipsoid": {
+        "name": "Bessel 1841",
+        "semi_major_axis": 6377397.155,
+        "inverse_flattening": 299.1528128
+      }
+    },
+    "coordinate_system": {
+      "subtype": "ellipsoidal",
+      "axis": [
+        {
+          "name": "Geodetic latitude",
+          "abbreviation": "Lat",
+          "direction": "north",
+          "unit": "degree"
+        },
+        {
+          "name": "Geodetic longitude",
+          "abbreviation": "Lon",
+          "direction": "east",
+          "unit": "degree"
+        }
+      ]
+    },
+    "id": {
+      "authority": "EPSG",
+      "code": 4150
+    }
+  },
+  "conversion": {
+    "name": "unknown",
+    "method": {
+      "name": "Hotine Oblique Mercator (variant B)",
+      "id": {
+        "authority": "EPSG",
+        "code": 9815
+      }
+    },
+    "parameters": [
+      {
+        "name": "Latitude of projection centre",
+        "value": 46.9524055555556,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8811
+        }
+      },
+      {
+        "name": "Longitude of projection centre",
+        "value": 7.43958333333333,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8812
+        }
+      },
+      {
+        "name": "Azimuth at projection centre",
+        "value": 90,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8813
+        }
+      },
+      {
+        "name": "Angle from Rectified to Skew Grid",
+        "value": 90,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8814
+        }
+      },
+      {
+        "name": "Scale factor at projection centre",
+        "value": 1,
+        "unit": "unity",
+        "id": {
+          "authority": "EPSG",
+          "code": 8815
+        }
+      },
+      {
+        "name": "Easting at projection centre",
+        "value": 2600000,
+        "unit": "metre",
+        "id": {
+          "authority": "EPSG",
+          "code": 8816
+        }
+      },
+      {
+        "name": "Northing at projection centre",
+        "value": 1200000,
+        "unit": "metre",
+        "id": {
+          "authority": "EPSG",
+          "code": 8817
+        }
+      }
+    ]
+  },
+  "coordinate_system": {
+    "subtype": "Cartesian",
+    "axis": [
+      {
+        "name": "Easting",
+        "abbreviation": "E",
+        "direction": "east",
+        "unit": "metre"
+      },
+      {
+        "name": "Northing",
+        "abbreviation": "N",
+        "direction": "north",
+        "unit": "metre"
+      }
+    ]
+  },
+  "id": {
+    "authority": "EPSG",
+    "code": 2056
+  }
+},
+      "proj:wkt2": "PROJCS[\"CH1903+ / LV95\",GEOGCS[\"CH1903+\",DATUM[\"CH1903+\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],AUTHORITY[\"EPSG\",\"6150\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4150\"]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"latitude_of_center\",46.9524055555556],PARAMETER[\"longitude_of_center\",7.43958333333333],PARAMETER[\"azimuth\",90],PARAMETER[\"rectified_grid_angle\",90],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",2600000],PARAMETER[\"false_northing\",1200000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"2056\"]]"
+    },
+    "stac_extensions":
+    [
+      "https://stac-extensions.github.io/pointcloud/v1.0.0/schema.json",
+      "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
+    ],
+    "stac_version": "1.0.0",
+    "type": "Feature"
+  },
+  "stats":
+  {
+    "bbox":
+    {
+      "EPSG:4326":
+      {
+        "bbox":
+        {
+          "maxx": 6.578607428,
+          "maxy": 46.52503383,
+          "maxz": 468.02,
+          "minx": 6.565432539,
+          "miny": 46.51593932,
+          "minz": 371.17
+        },
+        "boundary": { "type": "Polygon", "coordinates": [ [ [ 6.565577818272663, 46.51593931822525, 371.17 ], [ 6.565432538880802, 46.524934269011332, 371.17 ], [ 6.578464313780854, 46.525033834304942, 468.02 ], [ 6.578607427768366, 46.516038867102743, 468.02 ], [ 6.565577818272663, 46.51593931822525, 371.17 ] ] ] }
+      },
+      "native":
+      {
+        "bbox":
+        {
+          "maxx": 2533999.99,
+          "maxy": 1152999.99,
+          "maxz": 468.02,
+          "minx": 2533000,
+          "miny": 1152000,
+          "minz": 371.17
+        },
+        "boundary": { "type": "Polygon", "coordinates": [ [ [ 2533000.0, 1152000.0, 371.17 ], [ 2533000.0, 1152999.99, 371.17 ], [ 2533999.990000000223517, 1152999.99, 468.02 ], [ 2533999.990000000223517, 1152000.0, 468.02 ], [ 2533000.0, 1152000.0, 371.17 ] ] ] }
+      }
+    },
+    "statistic":
+    [
+      {
+        "average": 2533515.287,
+        "count": 21041805,
+        "maximum": 2533999.99,
+        "minimum": 2533000,
+        "name": "X",
+        "position": 0,
+        "stddev": 294.6771508,
+        "variance": 86834.6232
+      },
+      {
+        "average": 1152523.022,
+        "count": 21041805,
+        "maximum": 1152999.99,
+        "minimum": 1152000,
+        "name": "Y",
+        "position": 1,
+        "stddev": 287.468862,
+        "variance": 82638.34661
+      },
+      {
+        "average": 396.2476879,
+        "count": 21041805,
+        "maximum": 468.02,
+        "minimum": 371.17,
+        "name": "Z",
+        "position": 2,
+        "stddev": 9.584922913,
+        "variance": 91.87074725
+      },
+      {
+        "average": 42571.15655,
+        "count": 21041805,
+        "maximum": 65535,
+        "minimum": 0,
+        "name": "Intensity",
+        "position": 3,
+        "stddev": 9551.230468,
+        "variance": 91226003.45
+      },
+      {
+        "average": 1.217343284,
+        "count": 21041805,
+        "maximum": 7,
+        "minimum": 1,
+        "name": "ReturnNumber",
+        "position": 4,
+        "stddev": 0.5205252565,
+        "variance": 0.2709465427
+      },
+      {
+        "average": 1.469636231,
+        "count": 21041805,
+        "maximum": 7,
+        "minimum": 1,
+        "name": "NumberOfReturns",
+        "position": 5,
+        "stddev": 0.7676244954,
+        "variance": 0.5892473659
+      },
+      {
+        "average": 0.4670347435,
+        "count": 21041805,
+        "maximum": 1,
+        "minimum": 0,
+        "name": "ScanDirectionFlag",
+        "position": 6,
+        "stddev": 0.4989121202,
+        "variance": 0.2489133037
+      },
+      {
+        "average": 0.0004808998087,
+        "count": 21041805,
+        "maximum": 1,
+        "minimum": 0,
+        "name": "EdgeOfFlightLine",
+        "position": 7,
+        "stddev": 0.02192415487,
+        "variance": 0.000480668567
+      },
+      {
+        "average": 3.559551902,
+        "count": 21041805,
+        "maximum": 27,
+        "minimum": 1,
+        "name": "Classification",
+        "position": 8,
+        "stddev": 4.132809243,
+        "variance": 17.08011224
+      },
+      {
+        "average": 0.3186553629,
+        "count": 21041805,
+        "maximum": 28.99799919,
+        "minimum": -30,
+        "name": "ScanAngleRank",
+        "position": 9,
+        "stddev": 16.58768353,
+        "variance": 275.1512448
+      },
+      {
+        "average": 0,
+        "count": 21041805,
+        "maximum": 0,
+        "minimum": 0,
+        "name": "UserData",
+        "position": 10,
+        "stddev": 0,
+        "variance": 0
+      },
+      {
+        "average": 110.9341628,
+        "count": 21041805,
+        "maximum": 114,
+        "minimum": 0,
+        "name": "PointSourceId",
+        "position": 11,
+        "stddev": 12.23047851,
+        "variance": 149.5846045
+      },
+      {
+        "average": 427805476.2,
+        "count": 21041805,
+        "maximum": 427901000,
+        "minimum": 426560000,
+        "name": "GpsTime",
+        "position": 12,
+        "stddev": 54385.26745,
+        "variance": 2957757316
+      },
+      {
+        "average": 0,
+        "count": 21041805,
+        "maximum": 0,
+        "minimum": 0,
+        "name": "ScanChannel",
+        "position": 13,
+        "stddev": 0,
+        "variance": 0
+      },
+      {
+        "average": 0.01194968778,
+        "count": 21041805,
+        "maximum": 1,
+        "minimum": 0,
+        "name": "Synthetic",
+        "position": 14,
+        "stddev": 0.1086595293,
+        "variance": 0.0118068933
+      },
+      {
+        "average": 0,
+        "count": 21041805,
+        "maximum": 0,
+        "minimum": 0,
+        "name": "KeyPoint",
+        "position": 15,
+        "stddev": 0,
+        "variance": 0
+      },
+      {
+        "average": 0,
+        "count": 21041805,
+        "maximum": 0,
+        "minimum": 0,
+        "name": "Withheld",
+        "position": 16,
+        "stddev": 0,
+        "variance": 0
+      },
+      {
+        "average": 0,
+        "count": 21041805,
+        "maximum": 0,
+        "minimum": 0,
+        "name": "Overlap",
+        "position": 17,
+        "stddev": 0,
+        "variance": 0
+      }
+    ]
+  }
+}
