@@ -1,0 +1,120 @@
+{
+ "raw": {
+  "points": 21041805,
+  "bounds": {
+   "maxx": 2533999.99,
+   "maxy": 1152999.99,
+   "maxz": 468.02,
+   "minx": 2533000,
+   "miny": 1152000,
+   "minz": 371.17
+  },
+  "size_bytes": 135950660
+ },
+ "crop_points": 1981789,
+ "provider_classes_in_crop": {
+  "1": 40832,
+  "2": 802748,
+  "3": 466706,
+  "6": 539468,
+  "9": 4649,
+  "14": 4,
+  "15": 1084,
+  "17": 981,
+  "26": 124852,
+  "27": 465
+ },
+ "density": {
+  "raw_tile_pts_per_m2": 21.04,
+  "crop_pts_per_m2": 22.02,
+  "crop_spacing_m": 0.213,
+  "ground_pts_per_m2": 8.95
+ },
+ "points": {
+  "initial_after_crop": 1981789,
+  "A_after_noise": 1981789,
+  "B_after_noise": 1934040,
+  "A_ground": 805771,
+  "B_ground": 805221,
+  "A_final_reduction_pct": 59.341,
+  "B_final_reduction_pct": 59.369,
+  "B_noise_reduction_pct": 2.409
+ },
+ "file_sizes_bytes": {
+  "pipeline_A_classified.laz": 12882999,
+  "pipeline_A_ground.laz": 5071163,
+  "pipeline_B_classified.laz": 12554041,
+  "pipeline_B_ground.laz": 5064826,
+  "pipeline_A_dtm_1m.tif": 363194,
+  "pipeline_A_dtm_50cm.tif": 1446494,
+  "pipeline_B_dtm_1m.tif": 363194,
+  "pipeline_B_dtm_50cm.tif": 1446494
+ },
+ "validation_A": {
+  "precision": 0.9832,
+  "recall": 0.9869,
+  "f1": 0.985,
+  "roof_leak_pct": 0.037
+ },
+ "validation_B": {
+  "precision": 0.9833,
+  "recall": 0.9863,
+  "f1": 0.9848,
+  "roof_leak_pct": 0.043
+ },
+ "dtm": {
+  "A_1m": {
+   "cells": 90601,
+   "nodata_pct": 17.483,
+   "z_min": 385.76,
+   "z_max": 400.59,
+   "size_bytes": 363194
+  },
+  "A_50cm": {
+   "cells": 361201,
+   "nodata_pct": 24.682,
+   "z_min": 385.75,
+   "z_max": 400.8,
+   "size_bytes": 1446494
+  },
+  "B_1m": {
+   "cells": 90601,
+   "nodata_pct": 17.818,
+   "z_min": 385.74,
+   "z_max": 400.59,
+   "size_bytes": 363194
+  },
+  "B_50cm": {
+   "cells": 361201,
+   "nodata_pct": 24.993,
+   "z_min": 385.75,
+   "z_max": 400.8,
+   "size_bytes": 1446494
+  }
+ },
+ "difference": {
+  "1m": {
+   "valid_in_both": 74455,
+   "mean": -0.00259,
+   "rmse": 0.07585,
+   "min": -4.966,
+   "max": 4.886,
+   "equal_cells": 65362,
+   "abs_gt_0_5": 147
+  },
+  "50cm": {
+   "valid_in_both": 270921,
+   "mean": -0.00104,
+   "rmse": 0.06559,
+   "min": -5.105,
+   "max": 3.386,
+   "equal_cells": 253499,
+   "abs_gt_0_5": 429
+  }
+ },
+ "runtime_stage1_mean_s": {
+  "A": 17.625,
+  "B": 44.727
+ },
+ "runtime_machine": "Windows (Member 1, from the raw tile)"
+}

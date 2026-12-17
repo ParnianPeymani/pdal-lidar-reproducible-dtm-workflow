@@ -1,0 +1,3 @@
+pipeline,noise_removal,raw_tile_points,initial_points_after_crop,points_after_noise_removal,reduction_noise_removal_pct,final_points_ground_only,reduction_final_pct,classified_laz_bytes,ground_laz_bytes,dtm_1m_cells,dtm_1m_nodata_pct,dtm_1m_z_min_mean_max,dtm_1m_bytes,dtm_50cm_cells,dtm_50cm_nodata_pct,dtm_50cm_z_min_mean_max,dtm_50cm_bytes
+A,no,21041805,1981789,1981789,0.0,805771,59.341,12882999,5071163,90601,17.483,385.76/394.34/400.59,363194,361201,24.682,385.75/394.23/400.8,1446494
+B,yes,21041805,1981789,1934040,2.409,805221,59.369,12554041,5064826,90601,17.818,385.74/394.33/400.59,363194,361201,24.993,385.75/394.23/400.8,1446494

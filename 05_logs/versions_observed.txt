@@ -1,0 +1,8 @@
+date: 2026-12-14T05:12:03.010174+03:30
+os: Windows-10-10.0.26100-SP0
+python: 3.11.18 | packaged by conda-forge | (main, Oct 26 2026, 11:29:07) [MSC v.1944 64 bit (AMD64)]
+pdal: --------------------------------------------------------------------------------
+pdal 2.10.2 (git-version: Release)
+--------------------------------------------------------------------------------
+gdal: GDAL 3.13.3 "Iowa City", released 2026/08/13
+conda_prefix: C:\Users\HP\anaconda3\envs\lidar

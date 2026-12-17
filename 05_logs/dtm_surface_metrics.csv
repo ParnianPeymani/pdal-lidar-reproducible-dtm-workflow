@@ -1,0 +1,5 @@
+pipeline,resolution_m,valid_cells,nodata_pct,mean_slope_deg,p90_slope_deg,roughness_rms_m,valid_cells_touching_nodata_pct
+A,1.0,74761,17.48,5.16,13.98,0.076,4.17
+A,0.5,272051,24.68,5.96,15.31,0.0453,2.46
+B,1.0,74458,17.82,5.1,13.71,0.0721,4.3
+B,0.5,270925,24.99,5.89,15.12,0.0429,2.47

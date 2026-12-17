@@ -1,0 +1,38 @@
+{
+  "description": "Reference values of the final run (raw tile, DTM JSON with explicit grid). Used by 07_scripts/run_all.py when SHA-256 hashes differ.",
+  "tolerance_dtm_mean_m": 0.001,
+  "pipelines": {
+    "A": {
+      "classified_points": 1981789,
+      "ground_points": 805771,
+      "dtm": {
+        "1m": {
+          "cells": 90601,
+          "valid_cells": 74761,
+          "mean_z": 394.343638
+        },
+        "50cm": {
+          "cells": 361201,
+          "valid_cells": 272051,
+          "mean_z": 394.232628
+        }
+      }
+    },
+    "B": {
+      "classified_points": 1934040,
+      "ground_points": 805221,
+      "dtm": {
+        "1m": {
+          "cells": 90601,
+          "valid_cells": 74458,
+          "mean_z": 394.334414
+        },
+        "50cm": {
+          "cells": 361201,
+          "valid_cells": 270925,
+          "mean_z": 394.225118
+        }
+      }
+    }
+  }
+}

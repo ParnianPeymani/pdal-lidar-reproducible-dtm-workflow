@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14T04:47:38.350245+03:30",
+  "os": "Windows-10-10.0.26100-SP0",
+  "pdal": [
+    "--------------------------------------------------------------------------------",
+    "pdal 2.10.2 (git-version: Release)",
+    "--------------------------------------------------------------------------------"
+  ],
+  "input": "00_raw/swisssurface3d_2533_1152_original.laz",
+  "input_sha256": "1d7929482b550f909734e58b277462d505c17e7471ad7ed13c578af0cebe9053",
+  "bounds": "([2533250,2533550],[1152400,1152700])",
+  "runs": [
+    {
+      "pipeline": "02_pipelines/pipeline_B.json",
+      "pipeline_sha256": "962fa7f6d3b4da1d81714fa58a7bf8389ef29451ff8612d90739ee9695e19dd0",
+      "command": "C:\\Users\\HP\\anaconda3\\envs\\lidar\\Library\\bin\\pdal.exe pipeline 02_pipelines/pipeline_B.json --readers.las.filename=00_raw/swisssurface3d_2533_1152_original.laz --filters.crop.bounds=([2533250,2533550],[1152400,1152700]) --metadata 05_logs/run_B_01_pipeline_B_meta.json",
+      "exit_status": 0,
+      "runtime_s": 33.914
+    },
+    {
+      "pipeline": "02_pipelines/pipeline_B_ground.json",
+      "pipeline_sha256": "21182781ff0ed3977f18a651dae98a9ac24becc44d44440b853ff51bdf108f66",
+      "command": "C:\\Users\\HP\\anaconda3\\envs\\lidar\\Library\\bin\\pdal.exe pipeline 02_pipelines/pipeline_B_ground.json --metadata 05_logs/run_B_01_pipeline_B_ground_meta.json",
+      "exit_status": 0,
+      "runtime_s": 1.382
+    },
+    {
+      "pipeline": "02_pipelines\\pipeline_B_dtm_1m.json",
+      "pipeline_sha256": "095173b139a5be9b2ed04757550b4ae7e9a986ad706e7e6d1f6db0da3ba5aedd",
+      "command": "C:\\Users\\HP\\anaconda3\\envs\\lidar\\Library\\bin\\pdal.exe pipeline 02_pipelines\\pipeline_B_dtm_1m.json --metadata 05_logs/run_B_01_pipeline_B_dtm_1m_meta.json",
+      "exit_status": 0,
+      "runtime_s": 1.244
+    },
+    {
+      "pipeline": "02_pipelines\\pipeline_B_dtm_50cm.json",
+      "pipeline_sha256": "e704918d6d6de183f8b6ce19d62f348c5bf53d46767e10eb58f4d76ef7657b78",
+      "command": "C:\\Users\\HP\\anaconda3\\envs\\lidar\\Library\\bin\\pdal.exe pipeline 02_pipelines\\pipeline_B_dtm_50cm.json --metadata 05_logs/run_B_01_pipeline_B_dtm_50cm_meta.json",
+      "exit_status": 0,
+      "runtime_s": 1.693
+    }
+  ]
+}
