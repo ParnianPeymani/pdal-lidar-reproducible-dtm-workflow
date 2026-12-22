@@ -216,21 +216,47 @@ const wx=(px)=>(px-W/2)/view.scale+view.cx, wy=(py)=>view.cy-(py-H/2)/view.scale
 function drawRect(b,color,dash){ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash(dash||[]);
   ctx.strokeRect(sx(b.xmin),sy(b.ymax),(b.xmax-b.xmin)*view.scale,(b.ymax-b.ymin)*view.scale);ctx.setLineDash([]);}
 let mode="2d"; const st3={yaw:0.6,pitch:0.95,zoom:1,exag:2};
+const c3={};
+function px3(key,shaded){const ck=key+(shaded?"s":"");if(!c3[ck]){const cv=raster(key,shaded);c3[ck]=cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data;}return c3[ck];}
 function draw3d(){
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle=css("--map-bg"); ctx.fillRect(0,0,W,H);
   const cx0=2533400,cy0=1152550,cz0=395,s=Math.min(W,H)/330*st3.zoom, cyw=Math.cos(st3.yaw), syw=Math.sin(st3.yaw), cp=Math.cos(st3.pitch), sp=Math.sin(st3.pitch);
   const X=(E,N)=>W/2+((E-cx0)*cyw-(N-cy0)*syw)*s;
   const Y=(E,N,Z)=>H/2-(((E-cx0)*syw+(N-cy0)*cyw)*sp+(Z-cz0)*st3.exag*cp)*s;
   const size=Math.max(1,Math.min(2.4,s*0.3));
-  const colors={0:"#9aa5b1",1:"#3b6fb6",2:"#c4782a"};
-  for(const cls of [0,1,2]){ctx.fillStyle=colors[cls];ctx.beginPath();
-    for(let i=0;i<SAMPLE.n;i++){ if(SAMPLE.c[i]!==cls) continue; const E=P0[0]+SAMPLE.x[i]/100,N=P0[1]+SAMPLE.y[i]/100,Z=P0[2]+SAMPLE.z[i]/100; ctx.rect(X(E,N),Y(E,N,Z),size,size);} ctx.fill();}
+  // the selected raster layer, drawn as a 3D surface (difference layers use DTM A as the terrain and are coloured by B - A)
+  if(st.ras!=="none"){
+    const r=R[st.ras], isD=st.ras[0]==="D", zr=isD?R[st.ras==="D1"?"A1":"A05"]:r, col=px3(st.ras,st.hs);
+    const stride=Math.max(1,Math.round(2/(r.res*s))), cell=Math.max(1.5,r.res*stride*s*1.2), w=r.w, h=r.h;
+    const fOf=(E,N)=>(E-cx0)*syw+(N-cy0)*cyw, Ee=[r.x0,r.x0+w*r.res], Nn=[r.y0,r.y0-h*r.res];
+    let fmin=Infinity,fmax=-Infinity; for(const e of Ee)for(const n of Nn){const f=fOf(e,n);if(f<fmin)fmin=f;if(f>fmax)fmax=f;}
+    const NB=512, k=(NB-1)/Math.max(1e-6,fmax-fmin), cnt=new Int32Array(NB+1), cells=[];
+    for(let rr=0;rr<h;rr+=stride)for(let cc=0;cc<w;cc+=stride){const i=rr*w+cc; if(col[i*4+3]===0||isNaN(zr.z[i])) continue; cells.push(i);}
+    const bk=new Uint16Array(cells.length);
+    for(let j=0;j<cells.length;j++){const i=cells[j],E=r.x0+((i%w)+0.5)*r.res,N=r.y0-(Math.floor(i/w)+0.5)*r.res;const b=Math.floor((fOf(E,N)-fmin)*k);bk[j]=b;cnt[b+1]++;}
+    for(let b=0;b<NB;b++)cnt[b+1]+=cnt[b];
+    const ord=new Int32Array(cells.length), pos=cnt.slice(); for(let j=0;j<cells.length;j++)ord[pos[bk[j]]++]=cells[j];
+    ctx.globalAlpha=st.op;
+    for(let j=ord.length-1;j>=0;j--){            // far to near
+      const i=ord[j], c=i%w, rr=(i-c)/w, E=r.x0+(c+0.5)*r.res, N=r.y0-(rr+0.5)*r.res;
+      ctx.fillStyle="rgb("+col[i*4]+","+col[i*4+1]+","+col[i*4+2]+")";
+      ctx.fillRect(X(E,N)-cell/2,Y(E,N,zr.z[i])-cell/2,cell,cell);
+    }
+    ctx.globalAlpha=1;
+  }
+  const showPts=st.pts||(st.ras==="none"&&!st.rem);
+  if(showPts){
+    const colors={0:"#9aa5b1",1:"#3b6fb6",2:"#c4782a"};
+    for(const cls of [0,1,2]){ctx.fillStyle=colors[cls];ctx.beginPath();
+      for(let i=0;i<SAMPLE.n;i++){ if(SAMPLE.c[i]!==cls) continue; const E=P0[0]+SAMPLE.x[i]/100,N=P0[1]+SAMPLE.y[i]/100,Z=P0[2]+SAMPLE.z[i]/100; ctx.rect(X(E,N),Y(E,N,Z),size,size);} ctx.fill();}
+  }
   if(st.rem){ctx.fillStyle="#e0245e";ctx.beginPath();
     for(let i=0;i<REMOVED.n;i++){const E=P0[0]+REMOVED.x[i]/100,N=P0[1]+REMOVED.y[i]/100,Z=P0[2]+REMOVED.z[i]/100;ctx.rect(X(E,N),Y(E,N,Z),size*1.4,size*1.4);} ctx.fill();}
-  ctx.strokeStyle=css("--accent");ctx.lineWidth=1.2;ctx.beginPath();
-  [[CROP.xmin,CROP.ymin],[CROP.xmax,CROP.ymin],[CROP.xmax,CROP.ymax],[CROP.xmin,CROP.ymax],[CROP.xmin,CROP.ymin]].forEach(([E,N],k)=>{const x=X(E,N),y=Y(E,N,385);k?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+  if(st.crop){ctx.strokeStyle=css("--accent");ctx.lineWidth=1.2;ctx.beginPath();
+    [[CROP.xmin,CROP.ymin],[CROP.xmax,CROP.ymin],[CROP.xmax,CROP.ymax],[CROP.xmin,CROP.ymax],[CROP.xmin,CROP.ymin]].forEach(([E,N],q)=>{const x=X(E,N),y=Y(E,N,385);q?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
   ctx.fillStyle=css("--muted");ctx.font="12px sans-serif";ctx.direction="rtl";ctx.textAlign="left";
-  ctx.fillText("کشیدن: چرخش | چرخ ماوس: بزرگ‌نمایی | نارنجی: زمین، آبی: غیرزمین، قرمز: حذف‌شده",10,H-12);
+  ctx.fillText("کشیدن: چرخش | چرخ ماوس: بزرگ‌نمایی | رنگ سطح: لایه‌ی انتخاب‌شده (راهنما در گوشه)",10,H-12);
+  renderLegend();
 }
 function draw(){
   if(mode==="3d"){draw3d();return;}
@@ -267,7 +293,6 @@ function draw(){
 }
 function renderLegend(){
   const el=document.getElementById("legend"); const k=st.ras;
-  if(mode==="3d"){el.style.display="none";return;}
   if(k==="none"){el.style.display="none";return;} el.style.display="block";
   const isD=k[0]==="D", stops=isD?DIV:VIRIDIS, g=stops.map((c,i)=>`rgb(${c.join(",")}) ${i*100/(stops.length-1)}%`).join(",");
   const title={A1:"DTM A (۱ متر)",B1:"DTM B (۱ متر)",D1:"تفاضل B − A (۱ متر)",A05:"DTM A (۰٫۵ متر)",B05:"DTM B (۰٫۵ متر)",D05:"تفاضل B − A (۰٫۵ متر)"}[k];
